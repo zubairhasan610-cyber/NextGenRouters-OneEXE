@@ -1,0 +1,32 @@
+name: Build NextGen Routers Windows EXE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependency
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Build one-file GUI executable
+        shell: cmd
+        run: >-
+          python -m PyInstaller --onefile --windowed --clean
+          --name NextGen-Routers-LemurLab-Installer
+          --add-data "qm_s.tar.gz;." qm_installer.py
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NextGen-Routers-Windows-EXE
+          path: dist/NextGen-Routers-LemurLab-Installer.exe
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+NextGen Routers | LemurLab Installer
+Build profile: Windows one-file GUI executable
+UI: Modern minimalist navy / blue / white
+Package: qm_s.tar.gz
+Package SHA-256: e72fe3242ede572171242b324843fa9be67b62a1f30a34475b5893bd8a04a799
+Validation performed:
+- Python syntax compilation: PASS
+- Tkinter GUI smoke test under virtual display: PASS
+- Unlock flow: PASS
+- Router IP entry and authorization gate: PASS
+Not performed:
+- Native Windows EXE compilation (this build environment is Linux)
+- Live installation against a physical OWA500N

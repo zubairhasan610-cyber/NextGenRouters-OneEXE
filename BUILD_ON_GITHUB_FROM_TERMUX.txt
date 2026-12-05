@@ -1,0 +1,27 @@
+NEXTGEN ROUTERS — BUILD A SINGLE WINDOWS EXE FROM ANDROID
+========================================================
+
+The final deliverable is one Windows .exe containing qm_s.tar.gz.
+This ZIP is a GitHub Actions build package, not the compiled EXE.
+
+Steps:
+1. Create/sign in to a GitHub account in your browser.
+2. Create a NEW private repository.
+3. Extract this ZIP. Upload the CONTENTS of the NextGenRouters_Installer folder
+   into the repository root (including the hidden .github folder).
+4. Open the repository Actions tab. If prompted, enable Actions.
+5. Select “Build NextGen Routers Windows EXE” and tap “Run workflow”.
+6. Wait for the green successful run. Open that run and download the artifact
+   named “NextGen-Routers-Windows-EXE”. It contains the single EXE.
+
+Build details:
+- Windows runner, Python 3.12, PyInstaller one-file GUI build.
+- qm_s.tar.gz is bundled using PyInstaller --add-data.
+- No separate Python install is needed on the customer Windows PC.
+
+Important:
+- This build workflow does not prove the installer works on every OWA500N firmware.
+  Test on an authorized test router before distributing.
+- Telnet is unencrypted. Use only on a trusted local network.
+- Secrets embedded in an EXE can be extracted; do not treat it as secure storage.
+- A successful GitHub build verifies compilation, not live router installation.
